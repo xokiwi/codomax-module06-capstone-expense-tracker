@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExpenseFlow — Smart Expense Tracker &amp; Budget Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">₹</div>
+        <div>
+          <h1>ExpenseFlow</h1>
+          <p class="subtitle">Codomax Python Capstone · Smart Expense &amp; Budget Tracker</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="modeBadge" class="badge badge-live" title="Storage mode">Local Live Mode</span>
+        <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">🌙 Dark</button>
+        <button id="exportBtn" class="btn btn-secondary" type="button">Export CSV</button>
+        <button id="addTxBtn" class="btn btn-primary" type="button">+ Add Transaction</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="Financial summary">
+        <article class="card kpi-card">
+          <span class="kpi-label">Net Balance</span>
+          <strong id="kpiBalance" class="kpi-value">₹0.00</strong>
+          <span class="kpi-meta" id="kpiCount">0 transactions</span>
+        </article>
+        <article class="card kpi-card kpi-income">
+          <span class="kpi-label">Total Income</span>
+          <strong id="kpiIncome" class="kpi-value">₹0.00</strong>
+          <span class="kpi-meta">Selected period inflow</span>
+        </article>
+        <article class="card kpi-card kpi-expense">
+          <span class="kpi-label">Total Expenses</span>
+          <strong id="kpiExpense" class="kpi-value">₹0.00</strong>
+          <span class="kpi-meta">Selected period outflow</span>
+        </article>
+        <article class="card kpi-card kpi-savings">
+          <span class="kpi-label">Savings Rate</span>
+          <strong id="kpiSavings" class="kpi-value">0.0%</strong>
+          <span class="kpi-meta" id="kpiBudgetAlerts">All budgets healthy</span>
+        </article>
+      </section>
+
+      <!-- Filters Toolbar -->
+      <section class="card filter-bar" aria-label="Filter transactions">
+        <input id="searchInput" type="search" placeholder="Search title, category, or notes…">
+        <select id="monthFilter" aria-label="Filter by month">
+          <option value="">All Months</option>
+        </select>
+        <select id="typeFilter" aria-label="Filter by type">
+          <option value="">All Types</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+        <button id="resetDemoBtn" class="btn btn-ghost" type="button">Reset Demo</button>
+      </section>
+
+      <!-- Analytics Grid -->
+      <section class="analytics-grid">
+        <article class="card chart-card">
+          <div class="card-head">
+            <h2>Spending by Category</h2>
+            <span class="muted">Expense breakdown</span>
+          </div>
+          <div class="donut-layout">
+            <div id="donutChart" class="donut-wrap"></div>
+            <ul id="donutLegend" class="legend-list"></ul>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <h2>Monthly Cashflow</h2>
+            <span class="muted">Income vs. Expense</span>
+          </div>
+          <div id="barChart" class="bar-chart"></div>
+        </article>
+      </section>
+
+      <!-- Budgets + Transactions -->
+      <section class="content-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2>Monthly Budgets</h2>
+            <button id="editBudgetBtn" class="btn btn-small btn-secondary" type="button">Set Limit</button>
+          </div>
+          <div id="budgetList" class="budget-list"></div>
+        </article>
+
+        <article class="card table-card">
+          <div class="card-head">
+            <h2>Transactions</h2>
+            <span id="tableCount" class="muted">Showing 0 items</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="num">Amount</th>
+                  <th class="actions-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Internship Portfolio Strip -->
+      <section class="card showcase-card">
+        <div class="card-head">
+          <h2>Codomax Python Internship Portfolio — Sarugesh P (BE.CSE)</h2>
+          <span class="muted">Modules 03 – 06</span>
+        </div>
+        <div class="module-grid">
+          <a class="module-item module-link" href="https://github.com/xokiwi/codomax-module03-oop-banking-system" target="_blank" rel="noopener">
+            <span class="mod-tag">Module 03</span>
+            <h3>OOP Banking System</h3>
+            <p>Abstract accounts, polymorphism, immutable transaction ledger, UML diagram &amp; unit tests.</p>
+          </a>
+          <a class="module-item module-link" href="https://github.com/xokiwi/codomax-module04-data-and-apis" target="_blank" rel="noopener">
+            <span class="mod-tag">Module 04</span>
+            <h3>Python Data &amp; APIs</h3>
+            <p>NumPy/Pandas cleaning pipeline, Matplotlib visual reports, FX REST API &amp; Colab notebook.</p>
+          </a>
+          <a class="module-item module-link" href="https://github.com/xokiwi/codomax-module05-rest-api" target="_blank" rel="noopener">
+            <span class="mod-tag">Module 05</span>
+            <h3>TaskFlow REST API</h3>
+            <p>FastAPI + SQLite backend with PBKDF2 auth, Bearer tokens, OpenAPI docs &amp; pytest suite.</p>
+          </a>
+          <a class="module-item module-link active" href="https://github.com/xokiwi/codomax-module06-capstone-expense-tracker" target="_blank" rel="noopener">
+            <span class="mod-tag">Module 06 · Live</span>
+            <h3>ExpenseFlow Capstone</h3>
+            <p>Modular Flask + SQLite app with logging, budgets, CSV export &amp; interactive web dashboard.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built by <strong>Sarugesh P (BE.CSE)</strong> · Codomax Digital Python Internship Capstone</p>
+    </footer>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div id="txModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-backdrop" data-close="txModal"></div>
+    <form id="txForm" class="modal-panel">
+      <div class="modal-head">
+        <h3 id="txModalTitle">Add Transaction</h3>
+        <button type="button" class="icon-btn" data-close="txModal" aria-label="Close">×</button>
+      </div>
+      <input type="hidden" id="txId">
+      <div class="form-row">
+        <label>Type
+          <select id="txType" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+        <label>Date
+          <input id="txDate" type="date" required>
+        </label>
+      </div>
+      <label>Title
+        <input id="txTitle" type="text" maxlength="120" placeholder="e.g., Internship Stipend" required>
+      </label>
+      <div class="form-row">
+        <label>Amount (₹)
+          <input id="txAmount" type="number" step="0.01" min="0.01" placeholder="500" required>
+        </label>
+        <label>Category
+          <select id="txCategory" required></select>
+        </label>
+      </div>
+      <label>Notes
+        <textarea id="txNotes" rows="2" maxlength="500" placeholder="Optional details…"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="txModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Transaction</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Budget Modal -->
+  <div id="budgetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <div class="modal-backdrop" data-close="budgetModal"></div>
+    <form id="budgetForm" class="modal-panel">
+      <div class="modal-head">
+        <h3 id="budgetModalTitle">Set Monthly Category Budget</h3>
+        <button type="button" class="icon-btn" data-close="budgetModal" aria-label="Close">×</button>
+      </div>
+      <label>Category
+        <select id="budgetCategory" required></select>
+      </label>
+      <label>Monthly Limit (₹)
+        <input id="budgetLimit" type="number" step="100" min="100" placeholder="4500" required>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="budgetModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Budget</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
